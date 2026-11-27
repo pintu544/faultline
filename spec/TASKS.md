@@ -9,9 +9,10 @@
       Done means: starter-kit pipeline runs end to end; Merge join and Delay behaviour documented in spec (or fallback recorded: join inside the custom TS transform); consumer mechanism named.
       Unblocks: T-1.2, T-1.3, T-2.1.
       Notes: blocked — pending Pintu's workspace setup
-- [ ] T-1.2: Repo `pintu544/faultline` created (public, description + live-demo link when it exists + 3–7 topics, verified via `gh repo view`); scaffold Next.js App Router + strict TS + Tailwind + npm; `fixtures/` with the deterministic 120-event storm (12 vehicles, 3 seeded real faults, 1 systemic pattern: 5 vehicles, same code, same fuel stop).
+- [x] T-1.2: Repo `pintu544/faultline` created (public, description + live-demo link when it exists + 3–7 topics, verified via `gh repo view`); scaffold Next.js App Router + strict TS + Tailwind + npm; `fixtures/` with the deterministic 120-event storm (12 vehicles, 3 seeded real faults, 1 systemic pattern: 5 vehicles, same code, same fuel stop).
       Done means: repo public with metadata verified; app builds clean; fixture file is deterministic (same run → same 120 events, stable IDs).
       Unblocks: T-1.3, T-2.1.
+      Notes: Public metadata and production build verified. GitHub ignored the topics in the create request; four topics were set immediately after creation and verified before cloning.
 - [ ] T-1.3: Synthetic generator (Node/TS) publishing DTC + CAN telemetry to `dtc.raw` + `telemetry.can.raw`; faults emerge from deteriorating telemetry over minutes.
       Done means: generator runs the full storm fixture into the input topics; a manual topic read shows deteriorating values before each seeded fault, no toggle.
       Unblocks: T-1.4.
