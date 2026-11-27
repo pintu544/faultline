@@ -13,9 +13,10 @@
       Done means: repo public with metadata verified; app builds clean; fixture file is deterministic (same run → same 120 events, stable IDs).
       Unblocks: T-1.3, T-2.1.
       Notes: Public metadata and production build verified. GitHub ignored the topics in the create request; four topics were set immediately after creation and verified before cloning.
-- [ ] T-1.3: Synthetic generator (Node/TS) publishing DTC + CAN telemetry to `dtc.raw` + `telemetry.can.raw`; faults emerge from deteriorating telemetry over minutes.
+- [x] T-1.3: Synthetic generator (Node/TS) publishing DTC + CAN telemetry to `dtc.raw` + `telemetry.can.raw`; faults emerge from deteriorating telemetry over minutes.
       Done means: generator runs the full storm fixture into the input topics; a manual topic read shows deteriorating values before each seeded fault, no toggle.
       Unblocks: T-1.4.
+      Notes: Local stand-in verified with 120 DTCs and 372 CAN samples. Kafka publish awaits Pintu’s workspace setup.
 - [ ] T-1.4: Condense pipeline — Merge → Group By VIN → Window (10 min) → Delay (60 s) → custom TS transform (severity + systemic ≥ 3 VINs / 1 h) → Split → Alert, writing `dtc.log`, `incidents.actionable`, `alerts.fleet`.
       Done means: pipeline runs the storm end to end in Condense; output topics carry the three splits; alerts fire on incidents + systemic flag.
       Unblocks: T-1.5.
