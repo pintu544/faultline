@@ -34,6 +34,7 @@ No public REST API. Internal contracts:
 - Decision: Systemic threshold ≥ 3 VINs within 1 h. — Rationale: 2 vehicles is coincidence; 3+ with shared context is a pattern judges can follow. (Rejected: ≥ 2 — too noisy.)
 
 - Decision: Emit qualifying per-VIN incidents immediately at the transform. At the three-VIN threshold, emit the fleet alert and append supersede events on `incidents.superseded` linking absorbed incident and source IDs to the fleet pattern ID. Retain incident history and count absorbed DTCs under the fleet flag in final dispositions. FR-9 timing through the live Delay and Alert stages awaits workspace validation.
+- `evidence_event_ids` is authoritative for pattern membership; `event_ids` lists only newly absorbed incidents per pattern (no double-counting across rollover episodes); the scorecard asserts per-pattern `event_ids` coverage across the episode chain.
 
 ## Risks
 Slice 1: Merge semantics remain unresolved pending Pintu’s workspace setup. If Merge cannot join DTC and telemetry by VIN and time window, perform the join inside the custom TypeScript transform.

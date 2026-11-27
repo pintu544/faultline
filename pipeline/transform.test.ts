@@ -53,8 +53,15 @@ test("overlapping fleet evidence starts a new episode beyond one hour", () => {
     window_count: 1,
     cleared_during_delay: false,
   }).patterns[0]);
-  assert.deepEqual(windows.slice(2).map(({ window_start }) => window_start), timestamps.slice(0, 3));
-  for (const pattern of windows.slice(2)) {
+  const episodes = windows.slice(2);
+  assert.deepEqual(episodes.map(({ window_start }) => window_start), timestamps.slice(0, 3));
+  const ids = members.map(({ event_id }) => event_id);
+  assert.deepEqual(episodes.map(({ evidence_event_ids }) => evidence_event_ids),
+    [ids.slice(0, 3), ids.slice(1, 4), ids.slice(2, 5)]);
+  assert.deepEqual(episodes.map(({ event_ids }) => event_ids),
+    [ids.slice(0, 3), ids.slice(3, 4), ids.slice(4, 5)]);
+  for (const pattern of episodes) {
+    assert.equal(pattern.vins.length, 3);
     assert.ok(Date.parse(pattern.window_end) - Date.parse(pattern.window_start) <= 3_600_000);
   }
 });

@@ -112,10 +112,27 @@ const invalidWindows = patterns.filter((row) => {
 const invalidPatterns = patterns.filter((row) => {
   const sourceVins = new Set(row.evidence_event_ids.map((id) => rawById.get(id)?.vin));
   return row.evidence_event_ids.some((id) => rawById.get(id)?.code !== row.code) ||
-    row.event_ids.some((id) => !row.evidence_event_ids.includes(id)) ||
     sourceVins.size !== row.vins.length || row.vins.some((vin) => !sourceVins.has(vin));
 });
-const invalidAttributions = Number(invalidDuplicateAudit) + invalidSupersedes + invalidLog.length + invalidIncidents.length + invalidPatterns.length;
+
+const emittedEventIds = new Set(emitted.map(({ event_id }) => event_id));
+const previouslyCovered = new Set<string>();
+const episodes = [...patterns].sort((a, b) => Date.parse(a.window_start) - Date.parse(b.window_start));
+const invalidCoverage = episodes.filter((pattern) => {
+  const expected = new Set(pattern.evidence_event_ids.filter((id) =>
+    emittedEventIds.has(id) && !previouslyCovered.has(id),
+  ));
+  for (const id of expected) previouslyCovered.add(id);
+  const actual = new Set(pattern.event_ids);
+  const missing = [...expected].filter((id) => !actual.has(id));
+  const unexpected = [...actual].filter((id) => !expected.has(id));
+  const duplicates = pattern.event_ids.length - actual.size;
+  if (!missing.length && !unexpected.length && !duplicates) return false;
+  console.error(`Invalid fleet event_ids coverage for ${pattern.pattern_id}: missing [${missing.join(", ")}], unexpected [${unexpected.join(", ")}], ${duplicates} duplicates`);
+  return true;
+});
+const invalidAttributions = Number(invalidDuplicateAudit) + invalidSupersedes + invalidLog.length +
+  invalidIncidents.length + invalidPatterns.length + invalidCoverage.length;
 
 const missedFaults = expectations.faults.filter(({ vin, code }) =>
   !incidents.some((incident) =>
