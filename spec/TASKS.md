@@ -28,18 +28,22 @@
 
 ## Slice 2 — Triage board (Sat 08:00–14:00)
 
-- [ ] T-2.1: Next.js app consumes the three output topics; triage board shows raw count, the 6 incidents, and the suppressed list with a reason per dropped code.
+- [x] T-2.1: Next.js app consumes the three output topics; triage board shows raw count, the 6 incidents, and the suppressed list with a reason per dropped code.
       Done means: board renders live pipeline output; raw count, incidents, and suppressed list all visible on one screen; a recount from the screen matches the harness.
       Unblocks: T-2.2.
-- [ ] T-2.2: Incident detail — severity breakdown (code severity × telemetry corroboration × fleet frequency) + raw CAN trace; systemic incident view — 5 vehicles, same code, same fuel stop, "suspected common cause" + "quarantine batch and verify" action.
+      Verified 28 Nov 2026: board shows 120 raw, 6 incidents, 109 suppressed (flapping 36 / low-battery 24 / repeat 1 / routine 48), audit 120/120 — recount matches the harness on local dev and the live URL.
+- [x] T-2.2: Incident detail — severity breakdown (code severity × telemetry corroboration × fleet frequency) + raw CAN trace; systemic incident view — 5 vehicles, same code, same fuel stop, "suspected common cause" + "quarantine batch and verify" action.
       Done means: clicking an incident shows its breakdown and trace; systemic view names the shared context and never says "proven".
       Unblocks: T-2.3.
-- [ ] T-2.3: Live injection — a new real fault injected through the generator surfaces on the board in < 3 s; a flapping code injected in the same shot is suppressed by Delay and appears in the suppressed list.
+      Verified 28 Nov 2026: click-through verified in Chromium (local + live); P0300 · 5 vehicles, "Same fuel stop, Depot X", "suspected common cause", "quarantine batch and verify"; "proven" appears nowhere; severity scale note added after QA (F1).
+- [x] T-2.3: Live injection — a new real fault injected through the generator surfaces on the board in < 3 s; a flapping code injected in the same shot is suppressed by Delay and appears in the suppressed list.
       Done means: timed live run shows fault < 3 s and flapping code suppressed, both visible on screen.
       Unblocks: T-2.4.
-- [ ] T-2.4: Deploy to Vercel; Impeccable UI pass (skill run, screenshots verified); demo rehearsal from a clean reset.
+      Verified 28 Nov 2026: on-screen 993 ms (QA) / 1,571 ms (runner); `npm run inject:timed` 31–55 ms topic visibility; flap U0100 suppressed as "flapping ≤ 60 s" and listed in the audit; repeat injection made safe after QA (F2/F3: rotating fault profiles, stale-lock recovery). Live-Condense re-timing still owed once T-1.1 lands.
+- [x] T-2.4: Deploy to Vercel; Impeccable UI pass (skill run, screenshots verified); demo rehearsal from a clean reset.
       Done means: live demo URL serves the board; full storm rehearsal from reset runs without manual intervention; Slice 1 battery re-run clean.
       Unblocks: Slice 3. Slice gate: QA pass + Pintu confirms.
+      Verified 28 Nov 2026: live https://faultline-six-virid.vercel.app (HTTP 200, board + counts verified); clean-reset rehearsal reproduced 120 → 6, 3/3, 1/1, 0 missed, audit 120/120; Slice 1 battery green (tests 9/9, build clean, generate ×2 byte-identical); desktop + mobile screenshots verified, 0 px mobile overflow; QA pass with 0 criticals, 3 majors + 3 minors fixed (f176878).
 
 ## Slice 3 — Video + submission (Sat 14:00–22:00)
 
