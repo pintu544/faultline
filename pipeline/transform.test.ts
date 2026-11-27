@@ -140,3 +140,17 @@ test("severity combines code severity, corroboration fraction, and fleet frequen
   assert.equal(incident.fleet_frequency.factor, 1.25);
   assert.equal(incident.severity, second.code_severity * 0.5 * 1.25);
 });
+
+test("shared fleet context follows the member telemetry", () => {
+  const { dtcs, telemetry } = storm();
+  const { topics } = simulate(dtcs, telemetry.map((sample) => ({
+    ...sample,
+    fuel_stop: sample.fuel_stop === "Depot X" ? "Depot Y" : sample.fuel_stop,
+  })));
+  assert.equal(topics["alerts.fleet"][0].shared_context, "Depot Y");
+  const member = topics["alerts.fleet"][0].vins[0];
+  const mixed = simulate(dtcs, telemetry.map((sample) =>
+    sample.vin === member ? { ...sample, fuel_stop: null } : sample,
+  ));
+  assert.equal(mixed.topics["alerts.fleet"][0].shared_context, null);
+});
