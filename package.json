@@ -13,7 +13,10 @@
     "generate": "node scripts/generate.ts",
     "simulate": "node scripts/simulate.ts",
     "scorecard": "node scripts/scorecard.ts",
-    "test": "node --test pipeline/*.test.ts"
+    "test": "node --test pipeline/*.test.ts",
+    "inject": "node scripts/inject.ts",
+    "inject:timed": "node scripts/inject-timed.ts",
+    "snapshot": "node scripts/snapshot.ts"
   },
   "dependencies": {
     "kafkajs": "2.2.4",

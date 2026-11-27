@@ -36,6 +36,11 @@ No public REST API. Internal contracts:
 - Decision: Emit qualifying per-VIN incidents immediately at the transform. At the three-VIN threshold, emit the fleet alert and append supersede events on `incidents.superseded` linking absorbed incident and source IDs to the fleet pattern ID. Retain incident history and count absorbed DTCs under the fleet flag in final dispositions. FR-9 timing through the live Delay and Alert stages awaits workspace validation.
 - `evidence_event_ids` is authoritative for pattern membership; `event_ids` lists only newly absorbed incidents per pattern (no double-counting across rollover episodes); the scorecard asserts per-pattern `event_ids` coverage across the episode chain.
 
+## Slice 2 — local-simulation adapter (status, 28 Nov 2026)
+- T-1.1 (Condense workspace setup) is still open, so the Slice 2 board is built against the Slice 1 local-simulation adapter: `app/board-data.ts` reads the JSONL output topics from `.local/topics` in development and the committed recording `data/demo/topics.json` in production, labelled honestly ("Live — local pipeline simulation" / "Recorded pipeline run — local simulation").
+- The live-Condense consumer is a swap-in at the `readLocalOutputs` seam in `app/board-data.ts` once T-1.1 lands; T-2.3 live timing is re-verified at that point through the live Delay and Alert stages. No detection logic moves into the app.
+- Dev note (verified 28 Nov): open the board at `http://localhost:3000`, not `http://127.0.0.1:3000` — Next.js dev blocks cross-origin dev resources from 127.0.0.1, which silently prevents client hydration, so the 750 ms live poll never refreshes.
+
 ## Risks
 Slice 1: Merge semantics remain unresolved pending Pintu’s workspace setup. If Merge cannot join DTC and telemetry by VIN and time window, perform the join inside the custom TypeScript transform.
 1. **Condense learning curve eats the 48 h (platform new to Pintu).** De-risk: first-hour check T-1.1 verifies Merge join + Delay semantics in the starter kit before anything is built on them; first pipeline running by Sat 08:00 IST or scope shrinks to one topic + one transform + one alert (GRILL Q7).

@@ -1,0 +1,3041 @@
+{
+  "dtc.log": [
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:U0100:0",
+      "vin": "FLT2026SIM0000001",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:U0100:0",
+      "vin": "FLT2026SIM0000002",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:U0100:0",
+      "vin": "FLT2026SIM0000003",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:U0100:0",
+      "vin": "FLT2026SIM0000004",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:U0100:0",
+      "vin": "FLT2026SIM0000005",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:U0100:0",
+      "vin": "FLT2026SIM0000006",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:U0100:0",
+      "vin": "FLT2026SIM0000007",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:U0100:0",
+      "vin": "FLT2026SIM0000008",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:U0100:0",
+      "vin": "FLT2026SIM0000009",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:U0100:0",
+      "vin": "FLT2026SIM0000010",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:U0100:0",
+      "vin": "FLT2026SIM0000011",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:U0100:0",
+      "vin": "FLT2026SIM0000012",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:30:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:U0100:1",
+      "vin": "FLT2026SIM0000001",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:U0100:1",
+      "vin": "FLT2026SIM0000002",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:U0100:1",
+      "vin": "FLT2026SIM0000003",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:U0100:1",
+      "vin": "FLT2026SIM0000004",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:U0100:1",
+      "vin": "FLT2026SIM0000005",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:U0100:1",
+      "vin": "FLT2026SIM0000006",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:U0100:1",
+      "vin": "FLT2026SIM0000007",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:U0100:1",
+      "vin": "FLT2026SIM0000008",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:U0100:1",
+      "vin": "FLT2026SIM0000009",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:U0100:1",
+      "vin": "FLT2026SIM0000010",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:U0100:1",
+      "vin": "FLT2026SIM0000011",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:U0100:1",
+      "vin": "FLT2026SIM0000012",
+      "code": "U0100",
+      "timestamp": "2026-11-27T18:31:00.000Z",
+      "reason": "low-battery noise",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0300:2",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0300:2",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0300:2",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0300:2",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0300:2",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0300:2",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0300:2",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0300:2",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0300:2",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0300:2",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0300:2",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0300:2",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:32:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0300:3",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0300:3",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0300:3",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0300:3",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0300:3",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0300:3",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0300:3",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0300:3",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0300:3",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0300:3",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0300:3",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0300:3",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:33:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0300:4",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0300:4",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0300:4",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0300:4",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0300:4",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0300:4",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0300:4",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0300:4",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0300:4",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0300:4",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0300:4",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0300:4",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0300",
+      "timestamp": "2026-11-27T18:34:00.000Z",
+      "reason": "flapping ≤ 60 s",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0456:5",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0456:5",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0456:5",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0456:5",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0456:5",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0456:5",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0456:5",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0456:5",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0456:5",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0456:5",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0456:5",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0456:5",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:35:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0456:6",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0456:6",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0456:6",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0456:6",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0456:6",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0456:6",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0456:6",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0456:6",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0456:6",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0456:6",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0456:6",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0456:6",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:36:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0456:7",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0456:7",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0456:7",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0456:7",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0456:7",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0456:7",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0456:7",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0456:7",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0456:7",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0456:7",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0456:7",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0456:7",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:37:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0456:8",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000002:P0456:8",
+      "vin": "FLT2026SIM0000002",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000003:P0456:8",
+      "vin": "FLT2026SIM0000003",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000004:P0456:8",
+      "vin": "FLT2026SIM0000004",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000005:P0456:8",
+      "vin": "FLT2026SIM0000005",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000006:P0456:8",
+      "vin": "FLT2026SIM0000006",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0456:8",
+      "vin": "FLT2026SIM0000007",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0456:8",
+      "vin": "FLT2026SIM0000008",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0456:8",
+      "vin": "FLT2026SIM0000009",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0456:8",
+      "vin": "FLT2026SIM0000010",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0456:8",
+      "vin": "FLT2026SIM0000011",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000012:P0456:8",
+      "vin": "FLT2026SIM0000012",
+      "code": "P0456",
+      "timestamp": "2026-11-27T18:38:00.000Z",
+      "reason": "routine",
+      "status": "suppressed"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000001:P0217:16",
+      "vin": "FLT2026SIM0000001",
+      "code": "P0217",
+      "timestamp": "2026-11-27T18:46:00.000Z",
+      "reason": "repeat in 10-min window",
+      "status": "suppressed",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000001:P0217:15"
+    }
+  ],
+  "incidents.actionable": [
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000001:P0217:15",
+      "event_id": "storm-v1:FLT2026SIM0000001:P0217:15",
+      "vins": [
+        "FLT2026SIM0000001"
+      ],
+      "code": "P0217",
+      "code_severity": 5,
+      "severity": 0.9090909090909092,
+      "corroboration": {
+        "signals": [
+          "coolant_temp"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 1,
+        "factor": 1
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:45:00.000Z",
+      "last_seen": "2026-11-27T18:45:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:5",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:35:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:6",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:36:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:7",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:37:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:8",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:38:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:9",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:39:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:10",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 96,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:11",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 100,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:12",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 104,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:13",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 108,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:14",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 112,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000001:15",
+          "vin": "FLT2026SIM0000001",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.97,
+            "lon": 77.59
+          },
+          "coolant_temp": 116,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000002:P0524:16",
+      "event_id": "storm-v1:FLT2026SIM0000002:P0524:16",
+      "vins": [
+        "FLT2026SIM0000002"
+      ],
+      "code": "P0524",
+      "code_severity": 5,
+      "severity": 0.4545454545454546,
+      "corroboration": {
+        "signals": [
+          "oil_pressure"
+        ],
+        "factor": 0.09090909090909091
+      },
+      "fleet_frequency": {
+        "distinct_vins": 1,
+        "factor": 1
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:46:00.000Z",
+      "last_seen": "2026-11-27T18:46:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:6",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:36:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:7",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:37:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:8",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:38:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:9",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:39:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:10",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:11",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 37,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:12",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 32,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:13",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 27,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:14",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 22,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:15",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 17,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000002:16",
+          "vin": "FLT2026SIM0000002",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.971,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 12,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000003:P0562:17",
+      "event_id": "storm-v1:FLT2026SIM0000003:P0562:17",
+      "vins": [
+        "FLT2026SIM0000003"
+      ],
+      "code": "P0562",
+      "code_severity": 5,
+      "severity": 0.4545454545454546,
+      "corroboration": {
+        "signals": [
+          "battery_voltage"
+        ],
+        "factor": 0.09090909090909091
+      },
+      "fleet_frequency": {
+        "distinct_vins": 1,
+        "factor": 1
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:47:00.000Z",
+      "last_seen": "2026-11-27T18:47:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:7",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:37:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:8",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:38:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:9",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:39:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:10",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:11",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:12",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.3,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:13",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 12.7,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:14",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 12.1,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:15",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 11.5,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:16",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 10.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000003:17",
+          "vin": "FLT2026SIM0000003",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.972,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 10.3,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000004:P0217:18",
+      "event_id": "storm-v1:FLT2026SIM0000004:P0217:18",
+      "vins": [
+        "FLT2026SIM0000004"
+      ],
+      "code": "P0217",
+      "code_severity": 5,
+      "severity": 1.1363636363636365,
+      "corroboration": {
+        "signals": [
+          "coolant_temp"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 2,
+        "factor": 1.25
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:48:00.000Z",
+      "last_seen": "2026-11-27T18:48:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:8",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:38:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:9",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:39:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:10",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:11",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:12",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:13",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 96,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:14",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 100,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:15",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 104,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:16",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 108,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:17",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 112,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000004:18",
+          "vin": "FLT2026SIM0000004",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.973,
+            "lon": 77.59
+          },
+          "coolant_temp": 116,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000005:P0524:19",
+      "event_id": "storm-v1:FLT2026SIM0000005:P0524:19",
+      "vins": [
+        "FLT2026SIM0000005"
+      ],
+      "code": "P0524",
+      "code_severity": 5,
+      "severity": 0.5681818181818182,
+      "corroboration": {
+        "signals": [
+          "oil_pressure"
+        ],
+        "factor": 0.09090909090909091
+      },
+      "fleet_frequency": {
+        "distinct_vins": 2,
+        "factor": 1.25
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:49:00.000Z",
+      "last_seen": "2026-11-27T18:49:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:9",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:39:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:10",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:11",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:12",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:13",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:14",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 37,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:15",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 32,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:16",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 27,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:17",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 22,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:18",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 17,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000005:19",
+          "vin": "FLT2026SIM0000005",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.974,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 12,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000006:P0562:20",
+      "event_id": "storm-v1:FLT2026SIM0000006:P0562:20",
+      "vins": [
+        "FLT2026SIM0000006"
+      ],
+      "code": "P0562",
+      "code_severity": 5,
+      "severity": 0.5681818181818182,
+      "corroboration": {
+        "signals": [
+          "battery_voltage"
+        ],
+        "factor": 0.09090909090909091
+      },
+      "fleet_frequency": {
+        "distinct_vins": 2,
+        "factor": 1.25
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:50:00.000Z",
+      "last_seen": "2026-11-27T18:50:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:10",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:11",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:12",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:13",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:14",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:15",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.3,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:16",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 12.7,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:17",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 12.1,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:18",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 11.5,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:19",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 10.9,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000006:20",
+          "vin": "FLT2026SIM0000006",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.975,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 10.3,
+          "vibration_rms": 1,
+          "fuel_stop": null
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000007:P0300:20",
+      "event_id": "storm-v1:FLT2026SIM0000007:P0300:20",
+      "vins": [
+        "FLT2026SIM0000007"
+      ],
+      "code": "P0300",
+      "code_severity": 4,
+      "severity": 0.7272727272727273,
+      "corroboration": {
+        "signals": [
+          "vibration_rms"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 1,
+        "factor": 1
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:50:00.000Z",
+      "last_seen": "2026-11-27T18:50:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:10",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:40:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:11",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:12",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:13",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:14",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:15",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:16",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:17",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:18",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:19",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000007:20",
+          "vin": "FLT2026SIM0000007",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.976,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 4,
+          "fuel_stop": "Depot X"
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000008:P0300:21",
+      "event_id": "storm-v1:FLT2026SIM0000008:P0300:21",
+      "vins": [
+        "FLT2026SIM0000008"
+      ],
+      "code": "P0300",
+      "code_severity": 4,
+      "severity": 0.9090909090909092,
+      "corroboration": {
+        "signals": [
+          "vibration_rms"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 2,
+        "factor": 1.25
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:51:00.000Z",
+      "last_seen": "2026-11-27T18:51:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:11",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:41:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:12",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:13",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:14",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:15",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:16",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:17",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:18",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:19",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:20",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000008:21",
+          "vin": "FLT2026SIM0000008",
+          "timestamp": "2026-11-27T18:51:00.000Z",
+          "gps": {
+            "lat": 12.977,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 4,
+          "fuel_stop": "Depot X"
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000009:P0300:22",
+      "event_id": "storm-v1:FLT2026SIM0000009:P0300:22",
+      "vins": [
+        "FLT2026SIM0000009"
+      ],
+      "code": "P0300",
+      "code_severity": 4,
+      "severity": 1.0909090909090908,
+      "corroboration": {
+        "signals": [
+          "vibration_rms"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 3,
+        "factor": 1.5
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:52:00.000Z",
+      "last_seen": "2026-11-27T18:52:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:12",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:42:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:13",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:14",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:15",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:16",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:17",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:18",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:19",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:20",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:21",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:51:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000009:22",
+          "vin": "FLT2026SIM0000009",
+          "timestamp": "2026-11-27T18:52:00.000Z",
+          "gps": {
+            "lat": 12.978,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 4,
+          "fuel_stop": "Depot X"
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000010:P0300:23",
+      "event_id": "storm-v1:FLT2026SIM0000010:P0300:23",
+      "vins": [
+        "FLT2026SIM0000010"
+      ],
+      "code": "P0300",
+      "code_severity": 4,
+      "severity": 1.2727272727272727,
+      "corroboration": {
+        "signals": [
+          "vibration_rms"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 4,
+        "factor": 1.75
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:53:00.000Z",
+      "last_seen": "2026-11-27T18:53:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:13",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:43:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:14",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:15",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:16",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:17",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:18",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:19",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:20",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:21",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:51:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:22",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:52:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000010:23",
+          "vin": "FLT2026SIM0000010",
+          "timestamp": "2026-11-27T18:53:00.000Z",
+          "gps": {
+            "lat": 12.979,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 4,
+          "fuel_stop": "Depot X"
+        }
+      ]
+    },
+    {
+      "incident_id": "incident:storm-v1:FLT2026SIM0000011:P0300:24",
+      "event_id": "storm-v1:FLT2026SIM0000011:P0300:24",
+      "vins": [
+        "FLT2026SIM0000011"
+      ],
+      "code": "P0300",
+      "code_severity": 4,
+      "severity": 1.4545454545454546,
+      "corroboration": {
+        "signals": [
+          "vibration_rms"
+        ],
+        "factor": 0.18181818181818182
+      },
+      "fleet_frequency": {
+        "distinct_vins": 5,
+        "factor": 2
+      },
+      "status": "actionable",
+      "first_seen": "2026-11-27T18:54:00.000Z",
+      "last_seen": "2026-11-27T18:54:00.000Z",
+      "window_count": 1,
+      "telemetry": [
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:14",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:44:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:15",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:45:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:16",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:46:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:17",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:47:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:18",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:48:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:19",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:49:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 1.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:20",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:50:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:21",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:51:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 2.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:22",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:52:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:23",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:53:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 3.5,
+          "fuel_stop": "Depot X"
+        },
+        {
+          "event_id": "storm-v1:can:FLT2026SIM0000011:24",
+          "vin": "FLT2026SIM0000011",
+          "timestamp": "2026-11-27T18:54:00.000Z",
+          "gps": {
+            "lat": 12.98,
+            "lon": 77.59
+          },
+          "coolant_temp": 92,
+          "oil_pressure": 42,
+          "rpm": 1800,
+          "battery_voltage": 13.9,
+          "vibration_rms": 4,
+          "fuel_stop": "Depot X"
+        }
+      ]
+    }
+  ],
+  "alerts.fleet": [
+    {
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20",
+      "code": "P0300",
+      "status": "systemic",
+      "vins": [
+        "FLT2026SIM0000007",
+        "FLT2026SIM0000008",
+        "FLT2026SIM0000009",
+        "FLT2026SIM0000010",
+        "FLT2026SIM0000011"
+      ],
+      "event_ids": [
+        "storm-v1:FLT2026SIM0000007:P0300:20",
+        "storm-v1:FLT2026SIM0000008:P0300:21",
+        "storm-v1:FLT2026SIM0000009:P0300:22",
+        "storm-v1:FLT2026SIM0000010:P0300:23",
+        "storm-v1:FLT2026SIM0000011:P0300:24"
+      ],
+      "evidence_event_ids": [
+        "storm-v1:FLT2026SIM0000007:P0300:20",
+        "storm-v1:FLT2026SIM0000008:P0300:21",
+        "storm-v1:FLT2026SIM0000009:P0300:22",
+        "storm-v1:FLT2026SIM0000010:P0300:23",
+        "storm-v1:FLT2026SIM0000011:P0300:24"
+      ],
+      "window_start": "2026-11-27T18:50:00.000Z",
+      "window_end": "2026-11-27T18:54:00.000Z",
+      "last_seen": "2026-11-27T18:54:00.000Z",
+      "shared_context": "Depot X",
+      "cause_wording": "suspected common cause",
+      "action": "quarantine batch and verify"
+    }
+  ],
+  "incidents.superseded": [
+    {
+      "event_id": "storm-v1:FLT2026SIM0000007:P0300:20",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000007:P0300:20",
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000008:P0300:21",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000008:P0300:21",
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000009:P0300:22",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000009:P0300:22",
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000010:P0300:23",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000010:P0300:23",
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20"
+    },
+    {
+      "event_id": "storm-v1:FLT2026SIM0000011:P0300:24",
+      "incident_id": "incident:storm-v1:FLT2026SIM0000011:P0300:24",
+      "pattern_id": "fleet:storm-v1:FLT2026SIM0000007:P0300:20"
+    }
+  ]
+}

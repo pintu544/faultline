@@ -1,3 +1,20 @@
-export default function Home() {
-  return <main className="mx-auto max-w-3xl px-6 py-12"><h1 className="text-3xl font-bold">FaultLine</h1></main>;
+import { Board } from "./board";
+import { readBoardData } from "./board-data";
+import { LocalPolling } from "./local-polling";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  try {
+    const data = await readBoardData();
+    return (
+      <>
+        {data.live && <LocalPolling />}
+        <Board data={data} />
+      </>
+    );
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    return <main className="shell"><h1>FaultLine</h1><p>Pipeline outputs are missing. Run <code>npm run generate && npm run simulate</code>, then reload.</p></main>;
+  }
 }
