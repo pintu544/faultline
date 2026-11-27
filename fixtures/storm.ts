@@ -40,7 +40,7 @@ export function storm() {
         coolant_temp: index === 0 || index === 3 ? 92 + drift * 4 : 92,
         oil_pressure: index === 1 || index === 4 ? 42 - drift * 5 : 42,
         rpm: 1800,
-        battery_voltage: index === 2 || index === 5 ? (139 - drift * 6) / 10 : minute <= 1 ? 11.5 : 13.9,
+        battery_voltage: minute <= 1 ? 11.5 : index === 2 || index === 5 ? (139 - drift * 6) / 10 : 13.9,
         vibration_rms: index >= 6 && index <= 10 ? (10 + drift * 5) / 10 : 1,
         fuel_stop: index >= 6 && index <= 10 ? "Depot X" : null,
       };
