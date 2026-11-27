@@ -36,7 +36,7 @@ export function storm() {
       const drift = Math.max(0, Math.min(6, minute - faultMinute + 6));
       const sample: Telemetry = {
         event_id: `storm-v1:can:${vin}:${minute}`, vin, timestamp: timestamp(minute * 60),
-        gps: { lat: 12.97 + index / 1000, lon: 77.59 },
+        gps: { lat: Number((12.97 + index / 1000).toFixed(3)), lon: 77.59 },
         coolant_temp: index === 0 || index === 3 ? 92 + drift * 4 : 92,
         oil_pressure: index === 1 || index === 4 ? 42 - drift * 5 : 42,
         rpm: 1800,
