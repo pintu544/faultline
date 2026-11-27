@@ -75,6 +75,7 @@ export function Board({ data }: { data: BoardData }) {
             <h2 id="incidents">Active incidents <span>{data.incidents.length}</span></h2>
             {data.incidents.length === 0 && <p className="empty">No active incidents.</p>}
             <div className="incident-column-labels" aria-hidden="true"><span>Code</span><span>Vehicle</span><span>Severity</span></div>
+            <p className="scale-note">Severity 0–100 = pipeline score × 20; click an incident for the raw score and breakdown.</p>
             <ul className="incidents">
               {data.incidents.map((incident) => (
                 <li key={incident.incident_id}>

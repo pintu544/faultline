@@ -18,5 +18,13 @@ export async function writeTopic(topic: string, records: readonly unknown[]) {
 
 export async function readTopic<T>(topic: string): Promise<T[]> {
   const body = await readFile(join(directory, `${topic}.jsonl`), "utf8");
-  return body.split("\n").filter(Boolean).map((line) => JSON.parse(line) as T);
+  return body.split("\n").filter(Boolean).map((line) => {
+    try {
+      return JSON.parse(line) as T;
+    } catch {
+      throw new SyntaxError(
+        `FaultLine: corrupt line in topic ${topic}. Regenerate with npm run generate && npm run simulate.`,
+      );
+    }
+  });
 }

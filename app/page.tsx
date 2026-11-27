@@ -14,7 +14,7 @@ export default async function Home() {
       </>
     );
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    return <main className="shell"><h1>FaultLine</h1><p>Pipeline outputs are missing. Run <code>npm run generate && npm run simulate</code>, then reload.</p></main>;
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT" && !(error instanceof SyntaxError)) throw error;
+    return <main className="shell"><h1>FaultLine</h1><p>Pipeline outputs are missing or unreadable. Run <code>npm run generate && npm run simulate</code>, then reload.</p></main>;
   }
 }

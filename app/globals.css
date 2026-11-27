@@ -34,7 +34,7 @@ h2 { font-weight: 700; font-size: 18px; letter-spacing: -.015em; }
 .pattern .action { font-weight: 700; }
 .pattern summary { font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .fleet-vins { margin-top: 6px; font-size: 13px; }
-.worklist { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 20px; }
+.worklist { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; gap: 20px; }
 .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .panel h2 { padding: 14px 16px; }
 .panel h2 span { margin-inline-start: 6px; color: var(--accent); }
@@ -61,6 +61,8 @@ details[open] > .incident-summary .chevron { transform: rotate(225deg); }
 .formula { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .trace-scroll { overflow: auto; max-height: 240px; scrollbar-color: #78959d var(--canvas); margin-top: 6px; }
 .trace-scroll table { white-space: nowrap; }
+.trace-scroll th, .trace-scroll td { padding: 7px 8px; }
+.scale-note { padding: 8px 16px 0; font-size: 12px; color: var(--muted); }
 code { font-weight: 650; }
 .reasons { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 12px; font-size: 12px; color: var(--muted); }
 .reasons b { color: var(--ink); }
