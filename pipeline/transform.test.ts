@@ -38,3 +38,23 @@ test("streaming fleet threshold supersedes earlier incident emissions", () => {
   assert.equal(dispositions.length, 120);
   assert.deepEqual(new Set(dispositions), new Set(dtcs.map(({ event_id }) => event_id)));
 });
+
+test("overlapping fleet evidence starts a new episode beyond one hour", () => {
+  const { dtcs, telemetry } = storm();
+  const handle = createTransform();
+  const members = dtcs.filter((event) => event.code === "P0300" && event.cleared_at === null);
+  const timestamps = [0, 30, 59, 89, 119].map((minute) =>
+    new Date(Date.parse(members[0].timestamp) + minute * 60_000).toISOString(),
+  );
+  const windows = members.map((event, index) => handle({
+    event: { ...event, timestamp: timestamps[index] },
+    telemetry: telemetry.filter((sample) => sample.vin === event.vin && sample.timestamp === event.timestamp)
+      .map((sample) => ({ ...sample, timestamp: timestamps[index] })),
+    window_count: 1,
+    cleared_during_delay: false,
+  }).patterns[0]);
+  assert.deepEqual(windows.slice(2).map(({ window_start }) => window_start), timestamps.slice(0, 3));
+  for (const pattern of windows.slice(2)) {
+    assert.ok(Date.parse(pattern.window_end) - Date.parse(pattern.window_start) <= 3_600_000);
+  }
+});

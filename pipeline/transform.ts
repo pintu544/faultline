@@ -161,7 +161,8 @@ export function createTransform(
     if (distinctVins < fleetMinimumVins) return output;
 
     let episode = activeByCode.get(code);
-    if (!episode || !recent.some(({ event: prior }) => episode?.evidence.has(prior.event_id))) {
+    if (!episode || now - Date.parse(episode.windowStart) > fleetWindowMs ||
+      !recent.some(({ event: prior }) => episode?.evidence.has(prior.event_id))) {
       episode = {
         evidence: new Map(), members: new Set(),
         windowStart: rolling[0].event.timestamp, windowEnd: timestamp, lastSeen: timestamp,
