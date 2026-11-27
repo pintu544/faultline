@@ -20,6 +20,7 @@
 - [ ] T-1.4: Condense pipeline — Merge → Group By VIN → Window (10 min) → Delay (60 s) → custom TS transform (severity + systemic ≥ 3 VINs / 1 h) → Split → Alert, writing `dtc.log`, `incidents.actionable`, `alerts.fleet`.
       Done means: pipeline runs the storm end to end in Condense; output topics carry the three splits; alerts fire on incidents + systemic flag.
       Unblocks: T-1.5.
+      Notes: Definition and full transform implemented. Local simulation verified with 109 audit records, six incidents, one fleet flag and seven local alerts. Live Condense end-to-end stays open pending T-1.1.
 - [ ] T-1.5: Scorecard harness — counts raw in, incidents out, suppressed with reasons, seeded faults surfaced vs missed; prints 120 → 6, 3/3, 1/1, 0 missed.
       Done means: harness run on the storm prints the full scorecard; every number recountable from the topics; a missed fault (if any) is reported as missed.
       Unblocks: Slice 2. Slice gate: QA pass + Pintu confirms.

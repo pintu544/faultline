@@ -1,30 +1,9 @@
+import type { Dtc, Telemetry } from "../pipeline/transform.ts";
+
 export const referenceTime = "2026-11-27T18:30:00.000Z";
 export const vins = Array.from({ length: 12 }, (_, index) =>
   "FLT2026SIM" + String(index + 1).padStart(7, "0"),
 );
-
-export type Dtc = {
-  event_id: string;
-  vin: string;
-  code: string;
-  code_severity: number;
-  timestamp: string;
-  cleared_at: string | null;
-  source: string;
-};
-
-export type Telemetry = {
-  event_id: string;
-  vin: string;
-  timestamp: string;
-  gps: { lat: number; lon: number };
-  coolant_temp: number;
-  oil_pressure: number;
-  rpm: number;
-  battery_voltage: number;
-  vibration_rms: number;
-  fuel_stop: string | null;
-};
 
 export const expectations = {
   faults: [

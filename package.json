@@ -10,7 +10,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "generate": "node scripts/generate.ts"
+    "generate": "node scripts/generate.ts",
+    "simulate": "node scripts/simulate.ts"
   },
   "dependencies": {
     "kafkajs": "2.2.4",
