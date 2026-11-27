@@ -117,10 +117,14 @@ export function createTransform(
       log.push({ ...base, reason: "duplicate delivery", status: "duplicate" });
       return output;
     }
+    const now = Date.parse(timestamp);
+    const clearedAt = event.cleared_at === null ? null : Date.parse(event.cleared_at);
+    if (!Number.isFinite(now) || (clearedAt !== null && (!Number.isFinite(clearedAt) || clearedAt < now))) {
+      throw new Error(`Invalid DTC timestamp or cleared_at before timestamp for ${event_id}`);
+    }
     seen.add(event_id);
     const latest = telemetry.at(-1);
     const signals = corroborate(code, telemetry);
-    const now = Date.parse(timestamp);
     const recent = (recentByCode.get(code) ?? []).filter(({ event: previous }) =>
       now - Date.parse(previous.timestamp) <= fleetWindowMs,
     );

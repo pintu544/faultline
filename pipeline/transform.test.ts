@@ -119,3 +119,9 @@ test("duplicate delivery is audited without changing incidence, counts or alerts
     reason: "duplicate delivery", status: "duplicate",
   }]);
 });
+
+test("a clear timestamp before the DTC is rejected", () => {
+  const { fault, sample } = faultExample();
+  const cleared_at = new Date(Date.parse(fault.timestamp) - 1000).toISOString();
+  assert.throws(() => simulate([{ ...fault, cleared_at }], [sample]), /cleared_at before timestamp/);
+});
