@@ -7,8 +7,8 @@
     { "stage": "Group By", "key": "vin" },
     { "stage": "Window", "type": "rolling", "durationSeconds": 600, "aggregate": "count by code per VIN" },
     { "stage": "Delay", "seconds": 60, "clearBoundary": "inclusive", "auditClears": true },
-    { "stage": "Custom TypeScript", "source": "transform.ts", "entry": "transform", "fleetWindowSeconds": 3600, "fleetMinimumDistinctVins": 3 },
-    { "stage": "Split", "routes": { "log": "dtc.log", "incidents": "incidents.actionable", "patterns": "alerts.fleet" } },
-    { "stage": "Alert", "on": ["incidents.actionable", "alerts.fleet"] }
+    { "stage": "Custom TypeScript", "source": "transform.ts", "entry": "createTransform", "input": "one post-Delay record at a time in event-time order", "stateScope": "fleet", "patternUpdates": "upsert by pattern_id", "fleetWindowSeconds": 3600, "fleetMinimumDistinctVins": 3 },
+    { "stage": "Split", "routes": { "log": "dtc.log", "incidents": "incidents.actionable", "patterns": "alerts.fleet", "supersedes": "incidents.superseded" } },
+    { "stage": "Alert", "on": ["incidents.actionable", "alerts.fleet"], "patternAlert": "first emission per pattern_id" }
   ]
 }

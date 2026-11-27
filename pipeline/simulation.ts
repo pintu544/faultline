@@ -1,5 +1,5 @@
 import definition from "./definition.json" with { type: "json" };
-import { transform, type Dtc, type Telemetry, type DelayedDtc } from "./transform.ts";
+import { createTransform, type Dtc, type Telemetry, type DelayedDtc, type Pattern } from "./transform.ts";
 
 const mergeMs = definition.stages[0].lookbackSeconds! * 1_000;
 const windowMs = definition.stages[2].durationSeconds! * 1_000;
@@ -53,21 +53,36 @@ export function simulate(dtcs: readonly Dtc[], can: readonly Telemetry[]) {
   });
 
   const config = definition.stages[4];
-  const transformed = transform(delayed, {
+  const transform = createTransform({
     fleetWindowMs: config.fleetWindowSeconds! * 1_000,
     fleetMinimumVins: config.fleetMinimumDistinctVins!,
     repeatWindowMs: windowMs,
   });
   const routes = definition.stages[5].routes!;
+  const log = [];
+  const incidents = [];
+  const supersedes = [];
+  const patterns = new Map<string, Pattern>();
+  const alerts = [];
+  delayed.sort((a, b) => time(a.event) - time(b.event) || a.event.event_id.localeCompare(b.event.event_id));
+  for (const row of delayed) {
+    const output = transform(row);
+    log.push(...output.log);
+    incidents.push(...output.incidents);
+    supersedes.push(...output.supersedes);
+    for (const { incident_id } of output.incidents) alerts.push({ topic: routes.incidents, id: incident_id });
+    for (const pattern of output.patterns) {
+      if (!patterns.has(pattern.pattern_id)) alerts.push({ topic: routes.patterns, id: pattern.pattern_id });
+      patterns.set(pattern.pattern_id, pattern);
+    }
+  }
   return {
     topics: {
-      [routes.log]: transformed.log,
-      [routes.incidents]: transformed.incidents,
-      [routes.patterns]: transformed.patterns,
+      "dtc.log": log,
+      "incidents.actionable": incidents,
+      "alerts.fleet": [...patterns.values()],
+      "incidents.superseded": supersedes,
     },
-    alerts: [
-      ...transformed.incidents.map(({ incident_id }) => ({ topic: routes.incidents, id: incident_id })),
-      ...transformed.patterns.map(({ pattern_id }) => ({ topic: routes.patterns, id: pattern_id })),
-    ],
+    alerts,
   };
 }

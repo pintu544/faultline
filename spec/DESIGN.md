@@ -33,6 +33,8 @@ No public REST API. Internal contracts:
 - Decision: Codex CLI builds slice by slice; adversarial QA subagent per slice; Pintu confirms each slice. — Rationale: ADC proved the loop (Slice 1–3, QA cycles C1–C4). (Rejected: single big build — no verification checkpoints in a 48 h window.)
 - Decision: Systemic threshold ≥ 3 VINs within 1 h. — Rationale: 2 vehicles is coincidence; 3+ with shared context is a pattern judges can follow. (Rejected: ≥ 2 — too noisy.)
 
+- Decision: Emit qualifying per-VIN incidents immediately at the transform. At the three-VIN threshold, emit the fleet alert and append supersede events on `incidents.superseded` linking absorbed incident and source IDs to the fleet pattern ID. Retain incident history and count absorbed DTCs under the fleet flag in final dispositions. FR-9 timing through the live Delay and Alert stages awaits workspace validation.
+
 ## Risks
 Slice 1: Merge semantics remain unresolved pending Pintu’s workspace setup. If Merge cannot join DTC and telemetry by VIN and time window, perform the join inside the custom TypeScript transform.
 1. **Condense learning curve eats the 48 h (platform new to Pintu).** De-risk: first-hour check T-1.1 verifies Merge join + Delay semantics in the starter kit before anything is built on them; first pipeline running by Sat 08:00 IST or scope shrinks to one topic + one transform + one alert (GRILL Q7).

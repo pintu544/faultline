@@ -77,6 +77,12 @@ function corroborate(code: string, samples: Telemetry[]) {
   }
 }
 
+export type Supersede = {
+  event_id: string;
+  incident_id: string;
+  pattern_id: string;
+};
+
 type Evidence = { event: Dtc; fuelStop: string | null; incident?: Incident };
 type Episode = {
   evidence: Map<string, Evidence>;
@@ -86,27 +92,24 @@ type Episode = {
   lastSeen: string;
 };
 
-export function transform(
-  input: readonly DelayedDtc[],
+export function createTransform(
   { fleetWindowMs = 3_600_000, fleetMinimumVins = 3, repeatWindowMs = 600_000 } = {},
 ) {
-  const sorted = [...input].sort((a, b) =>
-    Date.parse(a.event.timestamp) - Date.parse(b.event.timestamp) ||
-    a.event.event_id.localeCompare(b.event.event_id),
-  );
   const seen = new Set<string>();
-  const log: LogEntry[] = [];
-  const candidates: Incident[] = [];
   const routedToFleet = new Set<string>();
   const recentByCode = new Map<string, Evidence[]>();
   const activeByCode = new Map<string, Episode>();
-  const latestIncidentByVin = new Map<string, Map<string, Incident>>();
-  const episodes: Episode[] = [];
+  const latestIncidentByVin = new Map<string, Map<string, string>>();
 
-  for (const row of sorted) {
+  return function transform(row: DelayedDtc) {
+    const log: LogEntry[] = [];
+    const incidents: Incident[] = [];
+    const patterns: Pattern[] = [];
+    const supersedes: Supersede[] = [];
+    const output = { log, incidents, patterns, supersedes };
     const { event, telemetry } = row;
     const { event_id, vin, code, timestamp, code_severity } = event;
-    if (seen.has(event_id)) continue;
+    if (seen.has(event_id)) return output;
     seen.add(event_id);
     const base = { event_id, vin, code, timestamp };
     const latest = telemetry.at(-1);
@@ -130,14 +133,14 @@ export function transform(
       } else {
         log.push({ ...base, reason, status: "suppressed" });
       }
-      continue;
+      return output;
     }
 
-    const vinIncidents = latestIncidentByVin.get(vin) ?? new Map<string, Incident>();
+    const vinIncidents = latestIncidentByVin.get(vin) ?? new Map<string, string>();
     const previous = vinIncidents.get(code);
     let incident: Incident | undefined;
-    if (row.window_count > 1 && previous && now - Date.parse(previous.last_seen) <= repeatWindowMs) {
-      previous.last_seen = timestamp;
+    if (row.window_count > 1 && previous && now - Date.parse(previous) <= repeatWindowMs) {
+      vinIncidents.set(code, timestamp);
       log.push({ ...base, reason: "repeat in 10-min window", status: "suppressed" });
     } else {
       const corroboration = { factor: 1, signals };
@@ -148,14 +151,14 @@ export function transform(
         status: "actionable", first_seen: timestamp, last_seen: timestamp,
         window_count: row.window_count, telemetry,
       };
-      candidates.push(incident);
-      vinIncidents.set(code, incident);
+      incidents.push(incident);
+      vinIncidents.set(code, timestamp);
       latestIncidentByVin.set(vin, vinIncidents);
     }
 
     const rolling = [...recent, { event, fuelStop: latest?.fuel_stop ?? null, incident }];
     recentByCode.set(code, rolling);
-    if (distinctVins < fleetMinimumVins) continue;
+    if (distinctVins < fleetMinimumVins) return output;
 
     let episode = activeByCode.get(code);
     if (!episode || !recent.some(({ event: prior }) => episode?.evidence.has(prior.event_id))) {
@@ -164,7 +167,6 @@ export function transform(
         windowStart: rolling[0].event.timestamp, windowEnd: timestamp, lastSeen: timestamp,
       };
       activeByCode.set(code, episode);
-      episodes.push(episode);
     }
     episode.lastSeen = timestamp;
     for (const record of rolling) {
@@ -173,22 +175,24 @@ export function transform(
       if (record.incident && !routedToFleet.has(key)) {
         episode.members.add(key);
         routedToFleet.add(key);
+        supersedes.push({
+          event_id: key, incident_id: record.incident.incident_id,
+          pattern_id: `fleet:${episode.evidence.keys().next().value}`,
+        });
       }
     }
-  }
-
-  const patterns = episodes.map(({ evidence, members, windowStart, windowEnd, lastSeen }): Pattern => {
+    const { evidence, members, windowStart, windowEnd, lastSeen } = episode;
     const records = [...evidence.values()];
     const vins = [...new Set(records.map(({ event }) => event.vin))].sort();
     const first = records[0].event;
     const stops = new Set(records.map((record) => record.fuelStop));
-    return {
+    patterns.push({
       pattern_id: `fleet:${first.event_id}`, code: first.code, status: "systemic",
       vins, event_ids: [...members], evidence_event_ids: [...evidence.keys()],
       window_start: windowStart, window_end: windowEnd, last_seen: lastSeen,
       shared_context: stops.size === 1 ? records[0].fuelStop : null,
       cause_wording: "suspected common cause", action: "quarantine batch and verify",
-    };
-  });
-  return { log, incidents: candidates.filter(({ event_id }) => !routedToFleet.has(event_id)), patterns };
+    });
+    return output;
+  };
 }

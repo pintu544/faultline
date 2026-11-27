@@ -1,11 +1,19 @@
 import { expectations } from "../fixtures/storm.ts";
-import type { Dtc, Incident, LogEntry, Pattern } from "../pipeline/transform.ts";
+import type { Dtc, Incident, LogEntry, Pattern, Supersede } from "../pipeline/transform.ts";
 import { readTopic } from "./topics.ts";
 
 const raw = await readTopic<Dtc>("dtc.raw");
 const log = await readTopic<LogEntry>("dtc.log");
-const incidents = await readTopic<Incident>("incidents.actionable");
+const emitted = await readTopic<Incident>("incidents.actionable");
 const patterns = await readTopic<Pattern>("alerts.fleet");
+
+const supersedes = await readTopic<Supersede>("incidents.superseded");
+const absorbed = new Set(supersedes.map(({ incident_id }) => incident_id));
+const incidents = emitted.filter(({ incident_id }) => !absorbed.has(incident_id));
+const invalidSupersedes = supersedes.filter((row) =>
+  !emitted.some((incident) => incident.incident_id === row.incident_id && incident.event_id === row.event_id) ||
+  !patterns.some((pattern) => pattern.pattern_id === row.pattern_id && pattern.event_ids.includes(row.event_id)),
+).length + supersedes.length - absorbed.size;
 
 const rawById = new Map(raw.map((event) => [event.event_id, event]));
 const rawIds = new Set(rawById.keys());
@@ -25,7 +33,7 @@ function matchesSource(id: string, vin: string, code: string) {
 }
 
 const invalidLog = log.filter((row) => !matchesSource(row.event_id, row.vin, row.code));
-const invalidIncidents = incidents.filter((row) =>
+const invalidIncidents = emitted.filter((row) =>
   row.vins.length !== 1 || !matchesSource(row.event_id, row.vins[0], row.code),
 );
 const invalidPatterns = patterns.filter((row) => {
@@ -34,7 +42,7 @@ const invalidPatterns = patterns.filter((row) => {
     row.event_ids.some((id) => !row.evidence_event_ids.includes(id)) ||
     sourceVins.size !== row.vins.length || row.vins.some((vin) => !sourceVins.has(vin));
 });
-const invalidAttributions = invalidLog.length + invalidIncidents.length + invalidPatterns.length;
+const invalidAttributions = invalidSupersedes + invalidLog.length + invalidIncidents.length + invalidPatterns.length;
 
 const missedFaults = expectations.faults.filter(({ vin, code }) =>
   !incidents.some((incident) =>
