@@ -68,8 +68,7 @@ export type Pattern = {
   action: "quarantine batch and verify";
 };
 
-function corroborate(code: string, samples: Telemetry[]) {
-  const latest = samples.at(-1);
+function corroboratingSignals(code: string, latest: Telemetry | undefined): string[] {
   if (!latest) return [];
   switch (code) {
     case "P0217": return latest.coolant_temp >= 110 ? ["coolant_temp"] : [];
@@ -85,6 +84,13 @@ export type Supersede = {
   incident_id: string;
   pattern_id: string;
 };
+
+export function scoreCorroboration(code: string, samples: Telemetry[]) {
+  const signals = corroboratingSignals(code, samples.at(-1));
+  // Keep the latest sample as the qualification gate. Consistent evidence increases confidence.
+  const supporting = samples.filter((sample) => corroboratingSignals(code, sample).length > 0).length;
+  return { signals, factor: signals.length ? supporting / samples.length : 0.25 };
+}
 
 type Evidence = { event: Dtc; fuelStop: string | null; incident?: Incident };
 type Episode = {
@@ -124,7 +130,7 @@ export function createTransform(
     }
     seen.add(event_id);
     const latest = telemetry.at(-1);
-    const signals = corroborate(code, telemetry);
+    const corroboration = scoreCorroboration(code, telemetry);
     const recent = (recentByCode.get(code) ?? []).filter(({ event: previous }) =>
       now - Date.parse(previous.timestamp) <= fleetWindowMs,
     );
@@ -133,13 +139,13 @@ export function createTransform(
     if (row.cleared_during_delay) reason = "flapping ≤ 60 s";
     else if (code === "U0100" && latest && latest.battery_voltage <= 12) reason = "low-battery noise";
     else if (code_severity <= 1) reason = "routine";
-    else if (!signals.length) reason = "unverified";
+    else if (!corroboration.signals.length) reason = "unverified";
 
     const distinctVins = new Set([...recent.map(({ event: previous }) => previous.vin), vin]).size;
     const fleetFactor = 1 + (distinctVins - 1) * 0.25;
     if (reason) {
       if (reason === "unverified") {
-        log.push({ ...base, reason, status: "unverified", severity: Math.min(1, code_severity * 0.25 * fleetFactor) });
+        log.push({ ...base, reason, status: "unverified", severity: Math.min(1, code_severity * corroboration.factor * fleetFactor) });
       } else {
         log.push({ ...base, reason, status: "suppressed" });
       }
@@ -153,7 +159,6 @@ export function createTransform(
       previous.lastSeen = timestamp;
       log.push({ ...base, reason: "repeat in 10-min window", status: "suppressed", incident_id: previous.incidentId });
     } else {
-      const corroboration = { factor: 1, signals };
       incident = {
         incident_id: `incident:${event_id}`, event_id, vins: [vin], code, code_severity,
         severity: code_severity * corroboration.factor * fleetFactor, corroboration,

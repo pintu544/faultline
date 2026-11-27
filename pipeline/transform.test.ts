@@ -125,3 +125,18 @@ test("a clear timestamp before the DTC is rejected", () => {
   const cleared_at = new Date(Date.parse(fault.timestamp) - 1000).toISOString();
   assert.throws(() => simulate([{ ...fault, cleared_at }], [sample]), /cleared_at before timestamp/);
 });
+
+test("severity combines code severity, corroboration fraction, and fleet frequency", () => {
+  const { fault, sample } = faultExample();
+  const earlier = {
+    ...sample, event_id: "earlier", timestamp: new Date(Date.parse(sample.timestamp) - 60_000).toISOString(),
+    coolant_temp: 92,
+  };
+  const second = { ...fault, event_id: "z-second-vin", vin: "second" };
+  const { topics } = simulate([fault, second], [sample, { ...sample, event_id: "second-hot", vin: "second" },
+    { ...earlier, event_id: "second-healthy", vin: "second" }]);
+  const incident = topics["incidents.actionable"].find(({ event_id }) => event_id === second.event_id)!;
+  assert.deepEqual(incident.corroboration, { factor: 0.5, signals: ["coolant_temp"] });
+  assert.equal(incident.fleet_frequency.factor, 1.25);
+  assert.equal(incident.severity, second.code_severity * 0.5 * 1.25);
+});
