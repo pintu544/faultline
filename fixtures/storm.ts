@@ -56,12 +56,14 @@ export function storm() {
         sample.battery_voltage <= 10.3 ? "P0562" :
         sample.vibration_rms >= 4 ? "P0300" : undefined
       );
+      if (index === 0 && minute === faultMinute + 1 && fault === "P0217") {
+        dtcs.push(dtc(vin, fault, 5, minute));
+      }
       if (fault && !dtcs.some((event) => event.vin === vin && event.code === fault && !event.cleared_at)) {
         dtcs.push(dtc(vin, fault, fault === "P0300" ? 4 : 5, minute));
       }
     }
   }
-  dtcs.push(dtc(vins[11], "P0456", 1, 10));
   return {
     dtcs: dtcs.sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.event_id.localeCompare(b.event_id)),
     telemetry: telemetry.sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.event_id.localeCompare(b.event_id)),
