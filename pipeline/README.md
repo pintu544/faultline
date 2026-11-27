@@ -1,6 +1,6 @@
 # FaultLine pipeline
 
-From the repository root, run `npm run generate && npm run simulate && npm run scorecard` to reproduce the **LOCAL SIMULATION** and recount the persisted JSONL topics. The scorecard reconciles final dispositions by source ID.
+From the repository root, run `npm run generate && npm run simulate && npm run scorecard` to reproduce the **LOCAL SIMULATION** and recount the persisted JSONL topics. The scorecard reconciles final dispositions by source ID, validates incident severity, corroboration and rolling counts against the input, and checks fleet window bounds.
 
 [definition.json](definition.json) describes the Condense stages. [transform.ts](transform.ts) exports the dependency-free `createTransform` factory. Create one handler for the fleet and feed it one post-Delay record at a time in DTC event-time order. Each record carries the DTC, time-ordered CAN samples, rolling same-code count for its VIN, and the Delay decision. Workspace setup remains with Pintu and will validate the live stage adapter, ordering, state scope and notification timing.
 
