@@ -1,0 +1,83 @@
+import { expectations } from "../fixtures/storm.ts";
+import type { Dtc, Incident, LogEntry, Pattern } from "../pipeline/transform.ts";
+import { readTopic } from "./topics.ts";
+
+const raw = await readTopic<Dtc>("dtc.raw");
+const log = await readTopic<LogEntry>("dtc.log");
+const incidents = await readTopic<Incident>("incidents.actionable");
+const patterns = await readTopic<Pattern>("alerts.fleet");
+
+const rawById = new Map(raw.map((event) => [event.event_id, event]));
+const rawIds = new Set(rawById.keys());
+const dispositions = [
+  ...log.map(({ event_id }) => event_id),
+  ...incidents.map(({ event_id }) => event_id),
+  ...patterns.flatMap(({ event_ids }) => event_ids),
+];
+const dispositionIds = new Set(dispositions);
+const missing = [...rawIds].filter((id) => !dispositionIds.has(id));
+const unknown = [...dispositionIds].filter((id) => !rawIds.has(id));
+const duplicateDispositions = dispositions.length - dispositionIds.size;
+
+function matchesSource(id: string, vin: string, code: string) {
+  const source = rawById.get(id);
+  return source?.vin === vin && source.code === code;
+}
+
+const invalidLog = log.filter((row) => !matchesSource(row.event_id, row.vin, row.code));
+const invalidIncidents = incidents.filter((row) =>
+  row.vins.length !== 1 || !matchesSource(row.event_id, row.vins[0], row.code),
+);
+const invalidPatterns = patterns.filter((row) => {
+  const sourceVins = new Set(row.evidence_event_ids.map((id) => rawById.get(id)?.vin));
+  return row.evidence_event_ids.some((id) => rawById.get(id)?.code !== row.code) ||
+    row.event_ids.some((id) => !row.evidence_event_ids.includes(id)) ||
+    sourceVins.size !== row.vins.length || row.vins.some((vin) => !sourceVins.has(vin));
+});
+const invalidAttributions = invalidLog.length + invalidIncidents.length + invalidPatterns.length;
+
+const missedFaults = expectations.faults.filter(({ vin, code }) =>
+  !incidents.some((incident) =>
+    incident.code === code && incident.vins.includes(vin) && matchesSource(incident.event_id, vin, code),
+  ) &&
+  !patterns.some((pattern) =>
+    pattern.code === code && pattern.vins.includes(vin) &&
+    pattern.evidence_event_ids.some((id) => matchesSource(id, vin, code)),
+  ),
+);
+const surfaced = expectations.faults.length - missedFaults.length;
+const matchedPatterns = expectations.patterns.filter((expected) => patterns.some((pattern) =>
+  pattern.code === expected.code &&
+  pattern.shared_context === expected.fuel_stop &&
+  new Set(pattern.vins).size === expected.vins.length &&
+  expected.vins.every((vin) =>
+    pattern.vins.includes(vin) &&
+    pattern.evidence_event_ids.some((id) => matchesSource(id, vin, expected.code)),
+  ),
+));
+const countsByReason = new Map<string, number>();
+for (const { reason } of log) countsByReason.set(reason, (countsByReason.get(reason) ?? 0) + 1);
+
+console.log("FaultLine scorecard · LOCAL SIMULATION");
+console.log(`Raw unique DTCs → actionable incidents: ${rawIds.size} → ${incidents.length}`);
+const reduction = rawIds.size ? ((1 - incidents.length / rawIds.size) * 100).toFixed(1) + "%" : "n/a";
+console.log(`Reduction in individual incident count: ${reduction}`);
+console.log(`Fleet flags: ${patterns.length} (${patterns.flatMap(({ event_ids }) => event_ids).length} source DTCs)`);
+console.log(`Suppressed or held: ${log.length}`);
+for (const [reason, count] of [...countsByReason].sort(([a], [b]) => a.localeCompare(b))) {
+  console.log(`  ${reason}: ${count}`);
+}
+console.log(`Seeded faults surfaced: ${surfaced}/${expectations.faults.length}`);
+console.log(`Seeded faults missed: ${missedFaults.length}`);
+for (const { vin, code } of missedFaults) console.log(`  MISSED ${vin} ${code}`);
+console.log(`Seeded systemic patterns found: ${matchedPatterns.length}/${expectations.patterns.length}`);
+console.log(`Audit: ${dispositionIds.size - unknown.length}/${rawIds.size} unique source IDs accounted for, ${missing.length} missing, ${unknown.length} unknown, ${duplicateDispositions} duplicate dispositions, ${invalidAttributions} invalid source attributions`);
+if (raw.length !== rawIds.size) console.log(`Duplicate raw deliveries ignored: ${raw.length - rawIds.size}`);
+if (missing.length) console.log(`Missing IDs: ${missing.join(", ")}`);
+if (unknown.length) console.log(`Unknown IDs: ${unknown.join(", ")}`);
+
+if (
+  rawIds.size !== 120 || incidents.length !== 6 || missedFaults.length ||
+  matchedPatterns.length !== expectations.patterns.length || patterns.length !== expectations.patterns.length ||
+  missing.length || unknown.length || duplicateDispositions || invalidAttributions
+) process.exitCode = 1;

@@ -21,9 +21,10 @@
       Done means: pipeline runs the storm end to end in Condense; output topics carry the three splits; alerts fire on incidents + systemic flag.
       Unblocks: T-1.5.
       Notes: Definition and full transform implemented. Local simulation verified with 109 audit records, six incidents, one fleet flag and seven local alerts. Live Condense end-to-end stays open pending T-1.1.
-- [ ] T-1.5: Scorecard harness — counts raw in, incidents out, suppressed with reasons, seeded faults surfaced vs missed; prints 120 → 6, 3/3, 1/1, 0 missed.
+- [x] T-1.5: Scorecard harness — counts raw in, incidents out, suppressed with reasons, seeded faults surfaced vs missed; prints 120 → 6, 3/3, 1/1, 0 missed.
       Done means: harness run on the storm prints the full scorecard; every number recountable from the topics; a missed fault (if any) is reported as missed.
       Unblocks: Slice 2. Slice gate: QA pass + Pintu confirms.
+      Notes: Local simulation scorecard verified 120 → 6, 3/3 seeded faults, 1/1 systemic pattern, zero missed, and complete source-ID reconciliation. Adversarial QA passed. Slice 2 awaits Pintu’s confirmation.
 
 ## Slice 2 — Triage board (Sat 08:00–14:00)
 
