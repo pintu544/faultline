@@ -4,22 +4,32 @@ import { expectations } from "../fixtures/storm.ts";
 import { scoreCorroboration, type Dtc, type Incident, type LogEntry, type Pattern, type Supersede, type Telemetry } from "../pipeline/transform.ts";
 import { readTopic } from "./topics.ts";
 
+async function requireTopic<T>(topic: string) {
+  try {
+    return await readTopic<T>(topic);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    console.error(`FaultLine scorecard · LOCAL SIMULATION: Missing topic ${topic}. Run npm run generate && npm run simulate first.`);
+    process.exit(1);
+  }
+}
+
 const time = (row: { timestamp: string }) => Date.parse(row.timestamp);
 const lookbackMs = definition.stages[0].lookbackSeconds! * 1000;
 const repeatWindowMs = definition.stages[2].durationSeconds! * 1000;
 const delayMs = definition.stages[3].seconds! * 1000;
 const fleetWindowMs = definition.stages[4].fleetWindowSeconds! * 1000;
 const fleetMinimumVins = definition.stages[4].fleetMinimumDistinctVins!;
-const raw = await readTopic<Dtc>("dtc.raw");
-const rawCan = await readTopic<Telemetry>("telemetry.can.raw");
+const raw = await requireTopic<Dtc>("dtc.raw");
+const rawCan = await requireTopic<Telemetry>("telemetry.can.raw");
 const canById = new Map<string, Telemetry>();
 for (const sample of rawCan) if (!canById.has(sample.event_id)) canById.set(sample.event_id, sample);
 const can = [...canById.values()].sort((a, b) => time(a) - time(b));
-const log = await readTopic<LogEntry>("dtc.log");
-const emitted = await readTopic<Incident>("incidents.actionable");
-const patterns = await readTopic<Pattern>("alerts.fleet");
+const log = await requireTopic<LogEntry>("dtc.log");
+const emitted = await requireTopic<Incident>("incidents.actionable");
+const patterns = await requireTopic<Pattern>("alerts.fleet");
 
-const supersedes = await readTopic<Supersede>("incidents.superseded");
+const supersedes = await requireTopic<Supersede>("incidents.superseded");
 const absorbed = new Set(supersedes.map(({ incident_id }) => incident_id));
 const incidents = emitted.filter(({ incident_id }) => !absorbed.has(incident_id));
 const invalidSupersedes = supersedes.filter((row) =>
