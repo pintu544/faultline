@@ -169,6 +169,7 @@ export function createTransform(
       activeByCode.set(code, episode);
     }
     episode.lastSeen = timestamp;
+    episode.windowEnd = episode.lastSeen;
     for (const record of rolling) {
       const key = record.event.event_id;
       episode.evidence.set(key, record);

@@ -25,6 +25,7 @@ test("streaming fleet threshold supersedes earlier incident emissions", () => {
     outputs.slice(0, 3).flatMap(({ incidents }) => incidents.map(({ incident_id }) => incident_id)));
   assert.ok(third.supersedes.every(({ pattern_id }) => pattern_id === third.patterns[0].pattern_id));
   assert.equal(outputs[0].incidents[0].status, "actionable");
+  assert.equal(outputs.at(-1)?.patterns[0].window_end, members.at(-1)?.timestamp);
   const { topics } = simulate(dtcs, telemetry);
   const absorbed = new Set(topics["incidents.superseded"].map(({ event_id }) => event_id));
   const finalIncidents = topics["incidents.actionable"].filter(({ event_id }) => !absorbed.has(event_id));
