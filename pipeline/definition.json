@@ -3,11 +3,11 @@
   "status": "Design for Condense; executable as a local simulation. Workspace mapping pending.",
   "inputs": ["dtc.raw", "telemetry.can.raw"],
   "stages": [
-    { "stage": "Merge", "join": "left", "key": "vin", "lookbackSeconds": 600, "direction": "past-inclusive", "deduplicateBy": "event_id" },
+    { "stage": "Merge", "join": "left", "key": "vin", "lookbackSeconds": 600, "direction": "past-inclusive", "deduplicateTelemetryBy": "event_id" },
     { "stage": "Group By", "key": "vin" },
-    { "stage": "Window", "type": "rolling", "durationSeconds": 600, "aggregate": "count by code per VIN" },
+    { "stage": "Window", "type": "rolling", "durationSeconds": 600, "aggregate": "count distinct event_id by code per VIN", "forwardDuplicateDeliveries": true },
     { "stage": "Delay", "seconds": 60, "clearBoundary": "inclusive", "auditClears": true },
-    { "stage": "Custom TypeScript", "source": "transform.ts", "entry": "createTransform", "input": "one post-Delay record at a time in event-time order", "stateScope": "fleet", "patternUpdates": "upsert by pattern_id", "fleetWindowSeconds": 3600, "fleetMinimumDistinctVins": 3 },
+    { "stage": "Custom TypeScript", "source": "transform.ts", "entry": "createTransform", "input": "one post-Delay record at a time in event-time order", "stateScope": "fleet", "auditDuplicateDeliveries": true, "patternUpdates": "upsert by pattern_id", "fleetWindowSeconds": 3600, "fleetMinimumDistinctVins": 3 },
     { "stage": "Split", "routes": { "log": "dtc.log", "incidents": "incidents.actionable", "patterns": "alerts.fleet", "supersedes": "incidents.superseded" } },
     { "stage": "Alert", "on": ["incidents.actionable", "alerts.fleet"], "patternAlert": "first emission per pattern_id" }
   ]

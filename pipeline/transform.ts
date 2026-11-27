@@ -32,7 +32,10 @@ export type DelayedDtc = {
 
 type Reason = "flapping ≤ 60 s" | "low-battery noise" | "routine" | "unverified" | "repeat in 10-min window";
 export type LogEntry = Pick<Dtc, "event_id" | "vin" | "code" | "timestamp"> &
-  { reason: Reason; status: "suppressed" | "unverified"; severity?: number };
+  (
+    { reason: Reason; status: "suppressed" | "unverified"; severity?: number; incident_id?: string } |
+    { reason: "duplicate delivery"; status: "duplicate" }
+  );
 
 export type Incident = {
   incident_id: string;
@@ -99,7 +102,7 @@ export function createTransform(
   const routedToFleet = new Set<string>();
   const recentByCode = new Map<string, Evidence[]>();
   const activeByCode = new Map<string, Episode>();
-  const latestIncidentByVin = new Map<string, Map<string, string>>();
+  const latestIncidentByVin = new Map<string, Map<string, { incidentId: string; lastSeen: string }>>();
 
   return function transform(row: DelayedDtc) {
     const log: LogEntry[] = [];
@@ -109,9 +112,12 @@ export function createTransform(
     const output = { log, incidents, patterns, supersedes };
     const { event, telemetry } = row;
     const { event_id, vin, code, timestamp, code_severity } = event;
-    if (seen.has(event_id)) return output;
-    seen.add(event_id);
     const base = { event_id, vin, code, timestamp };
+    if (seen.has(event_id)) {
+      log.push({ ...base, reason: "duplicate delivery", status: "duplicate" });
+      return output;
+    }
+    seen.add(event_id);
     const latest = telemetry.at(-1);
     const signals = corroborate(code, telemetry);
     const now = Date.parse(timestamp);
@@ -136,12 +142,12 @@ export function createTransform(
       return output;
     }
 
-    const vinIncidents = latestIncidentByVin.get(vin) ?? new Map<string, string>();
+    const vinIncidents = latestIncidentByVin.get(vin) ?? new Map<string, { incidentId: string; lastSeen: string }>();
     const previous = vinIncidents.get(code);
     let incident: Incident | undefined;
-    if (row.window_count > 1 && previous && now - Date.parse(previous) <= repeatWindowMs) {
-      vinIncidents.set(code, timestamp);
-      log.push({ ...base, reason: "repeat in 10-min window", status: "suppressed" });
+    if (row.window_count > 1 && previous && now - Date.parse(previous.lastSeen) <= repeatWindowMs) {
+      previous.lastSeen = timestamp;
+      log.push({ ...base, reason: "repeat in 10-min window", status: "suppressed", incident_id: previous.incidentId });
     } else {
       const corroboration = { factor: 1, signals };
       incident = {
@@ -152,7 +158,7 @@ export function createTransform(
         window_count: row.window_count, telemetry,
       };
       incidents.push(incident);
-      vinIncidents.set(code, timestamp);
+      vinIncidents.set(code, { incidentId: incident.incident_id, lastSeen: timestamp });
       latestIncidentByVin.set(vin, vinIncidents);
     }
 

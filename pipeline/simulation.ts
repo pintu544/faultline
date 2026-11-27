@@ -64,8 +64,11 @@ export function simulate(dtcs: readonly Dtc[], can: readonly Telemetry[]) {
   const supersedes = [];
   const patterns = new Map<string, Pattern>();
   const alerts = [];
-  delayed.sort((a, b) => time(a.event) - time(b.event) || a.event.event_id.localeCompare(b.event.event_id));
-  for (const row of delayed) {
+  // Replay duplicate deliveries through the handler while counting the source only once in Window.
+  const delayedById = new Map(delayed.map((row) => [row.event.event_id, row]));
+  const deliveries = dtcs.map(({ event_id }) => delayedById.get(event_id)!);
+  deliveries.sort((a, b) => time(a.event) - time(b.event) || a.event.event_id.localeCompare(b.event.event_id));
+  for (const row of deliveries) {
     const output = transform(row);
     log.push(...output.log);
     incidents.push(...output.incidents);

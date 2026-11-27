@@ -15,10 +15,22 @@ const invalidSupersedes = supersedes.filter((row) =>
   !patterns.some((pattern) => pattern.pattern_id === row.pattern_id && pattern.event_ids.includes(row.event_id)),
 ).length + supersedes.length - absorbed.size;
 
-const rawById = new Map(raw.map((event) => [event.event_id, event]));
+const rawById = new Map<string, Dtc>();
+const expectedDuplicates = new Map<string, number>();
+for (const event of raw) {
+  const { event_id } = event;
+  if (rawById.has(event_id)) expectedDuplicates.set(event_id, (expectedDuplicates.get(event_id) ?? 0) + 1);
+  else rawById.set(event_id, event);
+}
+const dispositionLog = log.filter(({ status }) => status !== "duplicate");
+const duplicateAudit = log.filter(({ status }) => status === "duplicate");
+for (const { event_id } of duplicateAudit) {
+  expectedDuplicates.set(event_id, (expectedDuplicates.get(event_id) ?? 0) - 1);
+}
+const invalidDuplicateAudit = [...expectedDuplicates.values()].some((count) => count !== 0);
 const rawIds = new Set(rawById.keys());
 const dispositions = [
-  ...log.map(({ event_id }) => event_id),
+  ...dispositionLog.map(({ event_id }) => event_id),
   ...incidents.map(({ event_id }) => event_id),
   ...patterns.flatMap(({ event_ids }) => event_ids),
 ];
@@ -42,7 +54,7 @@ const invalidPatterns = patterns.filter((row) => {
     row.event_ids.some((id) => !row.evidence_event_ids.includes(id)) ||
     sourceVins.size !== row.vins.length || row.vins.some((vin) => !sourceVins.has(vin));
 });
-const invalidAttributions = invalidSupersedes + invalidLog.length + invalidIncidents.length + invalidPatterns.length;
+const invalidAttributions = Number(invalidDuplicateAudit) + invalidSupersedes + invalidLog.length + invalidIncidents.length + invalidPatterns.length;
 
 const missedFaults = expectations.faults.filter(({ vin, code }) =>
   !incidents.some((incident) =>
@@ -64,14 +76,14 @@ const matchedPatterns = expectations.patterns.filter((expected) => patterns.some
   ),
 ));
 const countsByReason = new Map<string, number>();
-for (const { reason } of log) countsByReason.set(reason, (countsByReason.get(reason) ?? 0) + 1);
+for (const { reason } of dispositionLog) countsByReason.set(reason, (countsByReason.get(reason) ?? 0) + 1);
 
 console.log("FaultLine scorecard · LOCAL SIMULATION");
 console.log(`Raw unique DTCs → actionable incidents: ${rawIds.size} → ${incidents.length}`);
 const reduction = rawIds.size ? ((1 - incidents.length / rawIds.size) * 100).toFixed(1) + "%" : "n/a";
 console.log(`Reduction in individual incident count: ${reduction}`);
 console.log(`Fleet flags: ${patterns.length} (${patterns.flatMap(({ event_ids }) => event_ids).length} source DTCs)`);
-console.log(`Suppressed or held: ${log.length}`);
+console.log(`Suppressed or held: ${dispositionLog.length}`);
 for (const [reason, count] of [...countsByReason].sort(([a], [b]) => a.localeCompare(b))) {
   console.log(`  ${reason}: ${count}`);
 }
@@ -80,7 +92,7 @@ console.log(`Seeded faults missed: ${missedFaults.length}`);
 for (const { vin, code } of missedFaults) console.log(`  MISSED ${vin} ${code}`);
 console.log(`Seeded systemic patterns found: ${matchedPatterns.length}/${expectations.patterns.length}`);
 console.log(`Audit: ${dispositionIds.size - unknown.length}/${rawIds.size} unique source IDs accounted for, ${missing.length} missing, ${unknown.length} unknown, ${duplicateDispositions} duplicate dispositions, ${invalidAttributions} invalid source attributions`);
-if (raw.length !== rawIds.size) console.log(`Duplicate raw deliveries ignored: ${raw.length - rawIds.size}`);
+if (raw.length !== rawIds.size) console.log(`Duplicate raw deliveries audited: ${duplicateAudit.length}/${raw.length - rawIds.size}`);
 if (missing.length) console.log(`Missing IDs: ${missing.join(", ")}`);
 if (unknown.length) console.log(`Unknown IDs: ${unknown.join(", ")}`);
 

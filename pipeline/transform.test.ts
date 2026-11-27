@@ -58,3 +58,64 @@ test("overlapping fleet evidence starts a new episode beyond one hour", () => {
     assert.ok(Date.parse(pattern.window_end) - Date.parse(pattern.window_start) <= 3_600_000);
   }
 });
+
+function faultExample() {
+  const { dtcs, telemetry } = storm();
+  const fault = dtcs.find(({ code }) => code === "P0217")!;
+  const sample = telemetry.find(({ vin, timestamp }) => vin === fault.vin && timestamp === fault.timestamp)!;
+  return { fault, sample };
+}
+
+test("a corroborated repeat extends the incident and retains its own audit row", () => {
+  const { fault, sample } = faultExample();
+  const repeat = (minutes: number) => ({
+    ...fault,
+    event_id: `repeat:${minutes}`,
+    timestamp: new Date(Date.parse(fault.timestamp) + minutes * 60_000).toISOString(),
+  });
+  const second = repeat(8);
+  const third = repeat(16);
+  const { topics } = simulate([fault, second, third], [sample, { ...sample, event_id: "can:8", timestamp: second.timestamp }]);
+  const [incident] = topics["incidents.actionable"];
+  assert.equal(topics["incidents.actionable"].length, 1);
+  assert.deepEqual(topics["dtc.log"].map((row) => row.reason),
+    ["repeat in 10-min window", "repeat in 10-min window"]);
+  assert.ok(topics["dtc.log"].every((row) => row.status === "suppressed" && row.incident_id === incident.incident_id));
+});
+
+test("Delay suppresses a clear at 60 seconds and surfaces one at 61 seconds", () => {
+  const { fault, sample } = faultExample();
+  const run = (seconds: number) => simulate([{
+    ...fault,
+    cleared_at: new Date(Date.parse(fault.timestamp) + seconds * 1000).toISOString(),
+  }], [sample]);
+  const flapping = run(60);
+  assert.equal(flapping.topics["dtc.log"][0].reason, "flapping ≤ 60 s");
+  assert.deepEqual(flapping.alerts, []);
+  const actionable = run(61);
+  assert.equal(actionable.topics["incidents.actionable"].length, 1);
+  assert.equal(actionable.alerts.length, 1);
+});
+
+test("zero telemetry caps severity and leaves the DTC unverified without alerts", () => {
+  const { fault } = faultExample();
+  const { topics, alerts } = simulate([fault], []);
+  const [entry] = topics["dtc.log"];
+  assert.equal(entry.status, "unverified");
+  assert.equal(entry.severity, 1);
+  assert.deepEqual(topics["incidents.actionable"], []);
+  assert.deepEqual(topics["alerts.fleet"], []);
+  assert.deepEqual(alerts, []);
+});
+
+test("duplicate delivery is audited without changing incidence, counts or alerts", () => {
+  const { fault, sample } = faultExample();
+  const { topics, alerts } = simulate([fault, { ...fault }], [sample]);
+  assert.equal(topics["incidents.actionable"].length, 1);
+  assert.equal(topics["incidents.actionable"][0].window_count, 1);
+  assert.equal(alerts.length, 1);
+  assert.deepEqual(topics["dtc.log"], [{
+    event_id: fault.event_id, vin: fault.vin, code: fault.code, timestamp: fault.timestamp,
+    reason: "duplicate delivery", status: "duplicate",
+  }]);
+});
