@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1080" width="780" height="1080" role="img" aria-labelledby="title desc">
+  <title id="title">FaultLine — Condense pipeline</title>
+  <desc id="desc">Synthetic DTC codes and CAN telemetry flow through Merge, Group By VIN, a 10-minute window, a 60-second Delay, a custom TypeScript transform that scores severity and flags systemic patterns, then a Split into three output topics, with an Alert on each incident and on the systemic flag.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/>
+    </marker>
+  </defs>
+  <rect width="780" height="1080" fill="#ffffff"/>
+  <text x="390" y="40" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#212529">FaultLine — Condense pipeline</text>
+  <text x="390" y="64" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#495057">Generator → Condense topics → in-pipeline transforms → output topics → triage board</text>
+
+  <!-- Inputs -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="60" y="88" width="300" height="64" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+    <text x="210" y="114" font-size="17" font-weight="700" fill="#1864ab">dtc.raw</text>
+    <text x="210" y="136" font-size="13" fill="#495057">synthetic DTC codes · VIN · timestamp</text>
+    <rect x="420" y="88" width="300" height="64" rx="8" fill="#e7f5ff" stroke="#1971c2" stroke-width="1.5"/>
+    <text x="570" y="114" font-size="17" font-weight="700" fill="#1864ab">telemetry.can.raw</text>
+    <text x="570" y="136" font-size="13" fill="#495057">CAN telemetry + GPS · VIN · timestamp</text>
+  </g>
+  <!-- Join bar: both inputs merge into one stream -->
+  <path d="M 210 152 V 168 M 570 152 V 168 M 210 168 H 570 M 390 168 V 186" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline stages -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="240" y="186" width="300" height="64" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+    <text x="390" y="212" font-size="17" font-weight="700" fill="#364fc7">Merge</text>
+    <text x="390" y="234" font-size="13" fill="#495057">join each DTC to live telemetry · VIN + time window</text>
+
+    <rect x="240" y="286" width="300" height="56" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+    <text x="390" y="311" font-size="17" font-weight="700" fill="#364fc7">Group By VIN</text>
+    <text x="390" y="331" font-size="13" fill="#495057">per-vehicle streams</text>
+
+    <rect x="240" y="378" width="300" height="56" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+    <text x="390" y="403" font-size="17" font-weight="700" fill="#364fc7">Window · 10 min</text>
+    <text x="390" y="423" font-size="13" fill="#495057">code frequency per vehicle</text>
+
+    <rect x="240" y="470" width="300" height="56" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+    <text x="390" y="495" font-size="17" font-weight="700" fill="#364fc7">Delay · 60 s</text>
+    <text x="390" y="515" font-size="13" fill="#495057">suppress codes clearing within 60 s</text>
+
+    <rect x="150" y="562" width="480" height="104" rx="8" fill="#fff4e6" stroke="#e8590c" stroke-width="1.5"/>
+    <text x="390" y="590" font-size="17" font-weight="700" fill="#d9480f">Custom TypeScript transform</text>
+    <text x="390" y="614" font-size="13.5" fill="#495057">severity = code severity × telemetry corroboration × fleet frequency</text>
+    <text x="390" y="636" font-size="13.5" fill="#495057">same code on ≥ 3 VINs within 1 h → systemic flag (cause: “suspected”)</text>
+    <text x="390" y="658" font-size="13" fill="#868e96">dedupe by event ID · cap severity when telemetry does not corroborate</text>
+
+    <rect x="240" y="702" width="300" height="56" rx="8" fill="#e8eefc" stroke="#3b5bdb" stroke-width="1.5"/>
+    <text x="390" y="727" font-size="17" font-weight="700" fill="#364fc7">Split</text>
+    <text x="390" y="747" font-size="13" fill="#495057">routine / actionable / systemic</text>
+  </g>
+  <!-- Stage arrows -->
+  <g stroke="#495057" stroke-width="1.5" fill="none">
+    <path d="M 390 250 V 282" marker-end="url(#arrow)"/>
+    <path d="M 390 342 V 374" marker-end="url(#arrow)"/>
+    <path d="M 390 434 V 466" marker-end="url(#arrow)"/>
+    <path d="M 390 526 V 558" marker-end="url(#arrow)"/>
+    <path d="M 390 666 V 698" marker-end="url(#arrow)"/>
+  </g>
+  <!-- Split fan-out -->
+  <path d="M 390 758 V 776 M 145 776 H 635 M 145 776 V 800 M 390 776 V 800 M 635 776 V 800" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Outputs -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="30" y="800" width="230" height="76" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
+    <text x="145" y="828" font-size="16" font-weight="700" fill="#343a40">dtc.log</text>
+    <text x="145" y="850" font-size="13" fill="#495057">routine + suppressed codes</text>
+    <text x="145" y="868" font-size="13" fill="#495057">with a reason each</text>
+
+    <rect x="275" y="800" width="230" height="76" rx="8" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="1.5"/>
+    <text x="390" y="828" font-size="16" font-weight="700" fill="#2b8a3e">incidents.actionable</text>
+    <text x="390" y="850" font-size="13" fill="#495057">real faults, scored</text>
+    <text x="390" y="868" font-size="13" fill="#495057">6 in the demo storm</text>
+
+    <rect x="520" y="800" width="230" height="76" rx="8" fill="#ffe3e3" stroke="#c92a2a" stroke-width="1.5"/>
+    <text x="635" y="828" font-size="16" font-weight="700" fill="#c92a2a">alerts.fleet</text>
+    <text x="635" y="850" font-size="13" fill="#495057">systemic pattern</text>
+    <text x="635" y="868" font-size="13" fill="#495057">P0300 · 5 vehicles · Depot X</text>
+  </g>
+  <!-- Alert fan-in -->
+  <path d="M 390 876 V 896 M 635 876 V 896 M 390 896 H 635" fill="none" stroke="#495057" stroke-width="1.5"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="240" y="912" width="300" height="56" rx="8" fill="#c92a2a" stroke="#c92a2a" stroke-width="1.5"/>
+    <text x="390" y="937" font-size="17" font-weight="700" fill="#ffffff">Alert</text>
+    <text x="390" y="957" font-size="13" fill="#ffe3e3">on each incident + on the systemic flag</text>
+  </g>
+  <path d="M 512 896 V 908" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Honesty footnote -->
+  <g font-family="sans-serif" text-anchor="middle">
+    <text x="390" y="1004" font-size="13" font-weight="700" fill="#495057">Current state (28 Nov 2026) — honest labelling</text>
+    <text x="390" y="1024" font-size="13" fill="#495057">The deployed board runs on the local-simulation adapter: the recorded pipeline run in data/demo/topics.json.</text>
+    <text x="390" y="1042" font-size="13" fill="#495057">The live-Condense consumer is a documented swap-in at readLocalOutputs in app/board-data.ts,</text>
+    <text x="390" y="1060" font-size="13" fill="#495057">pending workspace setup (T-1.1). No detection logic lives in the app.</text>
+  </g>
+</svg>

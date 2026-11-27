@@ -47,12 +47,14 @@
 
 ## Slice 3 — Video + submission (Sat 14:00–22:00)
 
-- [ ] T-3.1: Demo video — Playwright recording of the REAL live app + ElevenLabs voiceover (voice EXAVITQu4vr4xnSDxMaL, main key); 5 min max; leads with the systemic detection; beats: firehose → 120 → 6 → systemic incident → live injection.
+- [x] T-3.1: Demo video — Playwright recording of the REAL live app + ElevenLabs voiceover (voice EXAVITQu4vr4xnSDxMaL, main key); 5 min max; leads with the systemic detection; beats: firehose → 120 → 6 → systemic incident → live injection.
       Done means: video file exists, ≤ 5 min, shows the real app, voiceover matches the on-screen scorecard.
       Unblocks: T-3.3.
-- [ ] T-3.2: Architecture diagram + README (problem, pipeline, scorecard, how to run, AI disclosure, repo + demo links).
+      Verified 28 Nov 2026: `~/workspace/faultline-video/faultline-demo.mp4` — 123.1s (2:03), 1920×1080 H.264 + AAC, 5.2 MB; take 3, all 6 beats on time (max drift 0.05s), 6 frame grabs viewed + verified (hook P0300 banner / firehose + audit reasons / scorecard 120/6/3/3/1/1/0/120/120 / P0217 detail + CAN trace 92→116 °C / live injection P0217 FLT805EEC434F0F4C + U0100 suppressed / close); voiceover numbers match the harness exactly; "suspected" throughout, no certainty claim; audio present in all 6 beats (mean −16.5 to −20.1 dB). Take 1 rejected (localhost 502 via proxy — fixed with proxy bypass) and take 2 rejected (Vercel ~8s first paint — fixed with pre-load + offset); runtime restart truncated take 3 by ~6.5s (close 17.6s not 24s), last frame verified clean. Remote-storage upload BLOCKED on approval timeout — Pintu must approve the re-run; YouTube upload is his step (UPLOAD.md).
+- [x] T-3.2: Architecture diagram + README (problem, pipeline, scorecard, how to run, AI disclosure, repo + demo links).
       Done means: diagram in the repo and README; README links verified live (repo public, demo URL 200).
       Unblocks: T-3.3.
+      Verified 28 Nov 2026: `docs/architecture.svg` (hand-written, rendered + viewed twice — Delay label fixed); `README.md` at repo root (problem, pipeline + diagram, scorecard, how to run, AI disclosure, repo + demo links); repo PUBLIC with description + homepage https://faultline-six-virid.vercel.app + 4 topics (gh repo view); demo URL HTTP 200; production build clean, tests pass.
 - [ ] T-3.3: Pre-submission review with Pintu (package as filed: video, diagram, repo, README; projected score vs judging bar) → file via the Google Form in Discord #announcements by Sat 22:00 (hard deadline Sun 29 Nov 23:59 IST).
       Done means: Pintu approves the exact package; form submitted; confirmation captured.
       Unblocks: nothing — build closes.
