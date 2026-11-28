@@ -1,0 +1,1 @@
+{"dependencies":{"kafkajs":"2.2.4"},"engines":{"node":">=20"},"name":"faultline-kafka","private":true,"type":"commonjs","version":"1.0.8"}
