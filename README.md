@@ -41,13 +41,16 @@ action. Output splits into three topics — routine to `dtc.log`, actionable to
 incident and on the systemic flag. All detection lives in the pipeline; the
 Next.js board is a thin consumer that renders the output topics.
 
-> **Honest current state (28 Nov 2026):** the Condense workspace setup
-> (T-1.1) is pending, so the deployed board runs on the local-simulation
-> adapter — the recorded pipeline run in `data/demo/topics.json`. The
-> live-Condense consumer is a documented swap-in at `readLocalOutputs` in
-> `app/board-data.ts`. The demo video discloses the same split: beats 1–4
-> and 6 are the live deployed board; the live-injection beat is the same app
-> running locally against the live local simulation.
+> **Live on Condense (29 Nov 2026):** the transform runs as FaultLine v1.0.9
+> on the Condense production console, wired to the Configure 2026 Kafka
+> sandbox (bootstrap 20.219.168.118:9093, SASL SCRAM-SHA-512, topics
+> `tech-bro_*`). The 120-event storm replayed through the live pipeline on
+> 29 Nov ~07:11 IST reproduces the local scorecard: 109 log rows, 11
+> incidents emitted (5 absorbed by the fleet pattern = 6 net actionable), 5
+> supersedes. One difference: the fleet alert was emitted 3 times for the
+> same pattern (same alert key ×3) instead of once. The deployed board serves
+> the recorded run (`data/demo/topics.json`); the live-Condense consumer is a
+> documented swap-in at `readLocalOutputs` in `app/board-data.ts`.
 
 ## Scorecard
 
